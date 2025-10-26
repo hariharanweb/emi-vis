@@ -1,0 +1,245 @@
+.amortization-container {
+  background: white;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.table-header {
+  margin-bottom: 1.5rem;
+}
+
+.table-header h2 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  color: #333;
+  font-size: 1.5rem;
+}
+
+.summary-stats {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  padding: 1rem;
+  background: #f8f9fa;
+  border-radius: 8px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  color: #666;
+  font-weight: 500;
+}
+
+.stat-value {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #007bff;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.amortization-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.amortization-table thead {
+  background: #007bff;
+  color: white;
+}
+
+.amortization-table th {
+  padding: 1rem 0.75rem;
+  text-align: right;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.amortization-table th:first-child {
+  text-align: left;
+}
+
+.amortization-table tbody tr {
+  border-bottom: 1px solid #e9ecef;
+  transition: background-color 0.2s;
+}
+
+.amortization-table tbody tr:hover {
+  background-color: #f8f9fa;
+}
+
+.amortization-table tbody tr:nth-child(even) {
+  background-color: #fafbfc;
+}
+
+.amortization-table tbody tr:nth-child(even):hover {
+  background-color: #f1f3f5;
+}
+
+.amortization-table td {
+  padding: 0.875rem 0.75rem;
+  text-align: right;
+}
+
+.amortization-table td:first-child {
+  text-align: left;
+  font-weight: 600;
+  color: #495057;
+}
+
+.amortization-table .interest {
+  color: #dc3545;
+}
+
+.amortization-table .principal {
+  color: #28a745;
+}
+
+.amortization-table .emi {
+  font-weight: 600;
+  color: #007bff;
+}
+
+.amortization-table tfoot {
+  background: #f8f9fa;
+  border-top: 2px solid #007bff;
+}
+
+.amortization-table tfoot td {
+  padding: 1rem 0.75rem;
+  font-size: 1rem;
+}
+
+.totals-row {
+  font-weight: 700;
+}
+
+/* Prepayment styles */
+.stat-value.prepayment {
+  color: #6f42c1;
+}
+
+.amortization-table .prepayment-row {
+  background-color: #f3e5f5 !important;
+  border-left: 4px solid #6f42c1;
+}
+
+.amortization-table .prepayment-row:hover {
+  background-color: #e1bee7 !important;
+}
+
+.amortization-table .prepayment-highlight {
+  font-weight: 700;
+  color: #6f42c1;
+  background-color: #f3e5f5;
+}
+
+/* Rate change styles */
+.amortization-table .rate-change-row {
+  background-color: #fff3cd !important;
+  border-left: 4px solid #ff6f00;
+}
+
+.amortization-table .rate-change-row:hover {
+  background-color: #ffe5a0 !important;
+}
+
+.amortization-table .rate-change-highlight {
+  font-weight: 700;
+  color: #ff6f00;
+  background-color: #fff3cd;
+}
+
+.amortization-table .rate-unchanged {
+  color: #6c757d;
+  font-size: 0.9em;
+}
+
+/* Combined prepayment and rate change row */
+.amortization-table .prepayment-row.rate-change-row {
+  background: linear-gradient(90deg, #fff3cd 0%, #fff3cd 50%, #f3e5f5 50%, #f3e5f5 100%) !important;
+  border-left: 4px solid #ff6f00;
+  border-right: 4px solid #6f42c1;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .amortization-container {
+    padding: 1rem;
+  }
+
+  .summary-stats {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .amortization-table {
+    font-size: 0.875rem;
+  }
+
+  .amortization-table thead {
+    display: none;
+  }
+
+  .amortization-table tbody tr {
+    display: block;
+    margin-bottom: 1rem;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    padding: 0.75rem;
+  }
+
+  .amortization-table tbody tr:hover {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  .amortization-table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+    text-align: right;
+    border-bottom: 1px solid #f1f3f5;
+  }
+
+  .amortization-table td:last-child {
+    border-bottom: none;
+  }
+
+  .amortization-table td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    text-align: left;
+    color: #495057;
+  }
+
+  .amortization-table td:first-child {
+    text-align: right;
+    font-weight: 700;
+    font-size: 1rem;
+    color: #007bff;
+    border-bottom: 2px solid #e9ecef;
+    padding-bottom: 0.75rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .amortization-table tfoot tr {
+    display: block;
+    padding: 1rem;
+  }
+
+  .amortization-table tfoot td {
+    display: flex;
+    justify-content: space-between;
+  }
+}

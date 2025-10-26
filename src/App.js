@@ -1,23 +1,38 @@
-import logo from './logo.svg';
+import React, { useState } from 'react';
 import './App.css';
+import EMIForm from './components/EMIForm';
+import AmortizationTable from './components/AmortizationTable';
+import { generateAmortizationSchedule } from './emiUtils';
 
 function App() {
+  const [schedule, setSchedule] = useState(null);
+
+  const handleCalculate = (data) => {
+    const amortizationSchedule = generateAmortizationSchedule(
+      data.principal,
+      data.annualRate,
+      data.emi,
+      data.startMonth,
+      data.months,
+      data.prepayments || [],
+      data.rateChanges || []
+    );
+
+    setSchedule(amortizationSchedule);
+  };
+
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <div className="container">
+        <header className="app-header">
+          <h1>EMI Visualizer</h1>
+          <p className="subtitle">Calculate and visualize your loan amortization schedule</p>
+        </header>
+
+        <EMIForm onCalculate={handleCalculate} />
+
+        {schedule && <AmortizationTable schedule={schedule} />}
+      </div>
     </div>
   );
 }
