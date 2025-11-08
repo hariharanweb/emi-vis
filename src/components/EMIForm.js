@@ -226,89 +226,93 @@ function EMIForm({ onCalculate }) {
         </div>
       </div>
       <form onSubmit={handleSubmit} className="emi-form">
-        <div className="form-group">
-          <label htmlFor="principal">Principal Amount (₹)</label>
-          <input
-            type="number"
-            id="principal"
-            name="principal"
-            value={formData.principal}
-            onChange={handleChange}
-            placeholder="Enter principal amount"
-            min="0"
-            step="1000"
-            required
-          />
-        </div>
+        <div className="form-layout">
+          <div className="form-left-column">
+            <div className="form-group">
+              <label htmlFor="principal">Principal Amount (₹)</label>
+              <input
+                type="number"
+                id="principal"
+                name="principal"
+                value={formData.principal}
+                onChange={handleChange}
+                placeholder="Enter principal amount"
+                min="0"
+                step="1000"
+                required
+              />
+            </div>
 
-        <div className="form-group">
-          <label htmlFor="annualRate">Annual Rate of Interest (%)</label>
-          <input
-            type="number"
-            id="annualRate"
-            name="annualRate"
-            value={formData.annualRate}
-            onChange={handleChange}
-            placeholder="Enter annual rate"
-            min="0"
-            max="100"
-            step="0.1"
-            required
-          />
-        </div>
+            <div className="form-group">
+              <label htmlFor="annualRate">Annual Rate of Interest (%)</label>
+              <input
+                type="number"
+                id="annualRate"
+                name="annualRate"
+                value={formData.annualRate}
+                onChange={handleChange}
+                placeholder="Enter annual rate"
+                min="0"
+                max="100"
+                step="0.1"
+                required
+              />
+            </div>
 
-        <div className="form-group">
-          <label htmlFor="months">Time Period (Months)</label>
-          <input
-            type="number"
-            id="months"
-            name="months"
-            value={formData.months}
-            onChange={handleChange}
-            placeholder="Enter number of months"
-            min="1"
-            step="1"
-            required
-          />
-        </div>
+            <div className="form-group">
+              <label htmlFor="months">Time Period (Months)</label>
+              <input
+                type="number"
+                id="months"
+                name="months"
+                value={formData.months}
+                onChange={handleChange}
+                placeholder="Enter number of months"
+                min="1"
+                step="1"
+                required
+              />
+            </div>
 
-        <div className="form-group">
-          <label htmlFor="emi">
-            EMI Amount (₹)
-            {calculatedEMI && (
-              <span className="calculated-hint">
-                {' '}(Calculated: ₹{calculatedEMI.toFixed(2)})
-              </span>
-            )}
-          </label>
-          <input
-            type="number"
-            id="emi"
-            name="emi"
-            value={formData.emi}
-            onChange={handleChange}
-            placeholder={calculatedEMI ? `Auto: ${calculatedEMI.toFixed(2)}` : "Will be auto-calculated"}
-            min="0"
-            step="0.01"
-          />
-          <small className="help-text">Leave empty to use calculated EMI</small>
-        </div>
+            <div className="form-group">
+              <label htmlFor="emi">
+                EMI Amount (₹)
+                {calculatedEMI && (
+                  <span className="calculated-hint">
+                    {' '}(Calculated: ₹{calculatedEMI.toFixed(2)})
+                  </span>
+                )}
+              </label>
+              <input
+                type="number"
+                id="emi"
+                name="emi"
+                value={formData.emi}
+                onChange={handleChange}
+                placeholder={calculatedEMI ? `Auto: ${calculatedEMI.toFixed(2)}` : "Will be auto-calculated"}
+                min="0"
+                step="0.01"
+              />
+              <small className="help-text">Leave empty to use calculated EMI</small>
+            </div>
 
-        <div className="form-group">
-          <label htmlFor="startMonth">Start Month</label>
-          <input
-            type="text"
-            id="startMonth"
-            name="startMonth"
-            value={formData.startMonth}
-            onChange={handleChange}
-            placeholder="e.g., January 2024"
-            required
-          />
-          <small className="help-text">Format: Month Year (e.g., January 2024)</small>
-        </div>
+            <div className="form-group">
+              <label htmlFor="startMonth">Start Month</label>
+              <input
+                type="text"
+                id="startMonth"
+                name="startMonth"
+                value={formData.startMonth}
+                onChange={handleChange}
+                placeholder="e.g., January 2024"
+                required
+              />
+              <small className="help-text">Format: Month Year (e.g., January 2024)</small>
+            </div>
+          </div>
 
-        <div className="prepayment-section">
+          <div className="form-right-column">
+            <div className="prepayment-section">
           <h3>Principal Prepayments (Optional)</h3>
           <div className="prepayment-input-group">
             <div className="prepayment-inputs">
@@ -421,6 +425,8 @@ function EMIForm({ onCalculate }) {
               </ul>
             </div>
           )}
+            </div>
+          </div>
         </div>
 
         <button type="submit" className="calculate-btn">

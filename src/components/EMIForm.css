@@ -50,8 +50,27 @@
 }
 
 .emi-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-layout {
   display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.form-left-column {
+  display: flex;
+  flex-direction: column;
   gap: 1.25rem;
+}
+
+.form-right-column {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 }
 
 .form-group {
@@ -313,6 +332,11 @@
   .export-btn,
   .import-btn {
     width: 100%;
+  }
+
+  .form-layout {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
   }
 
   .prepayment-inputs {
